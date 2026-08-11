@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부자인테리어 - 대한민국 No.1 프리미엄 인테리어</title>
+    
+    <!-- 구글 폰트: 나눔고딕 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* 기본 설정 및 변수 */
+        :root {
+            --primary-color: #3E2723; /* 짙은 갈색 */
+            --secondary-color: #5D4037; /* 중간 갈색 */
+            --accent-color: #D7CCC8; /* 연한 갈색/베이지 (포인트) */
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --bg-light: #F9F9F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nanum Gothic', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth; /* 책갈피 부드러운 이동 효과 */
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--text-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 네비게이션 바 (헤더) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--text-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 공통 섹션 스타일 */
+        section {
+            padding: 100px 5%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 4rem;
+        }
+
+        /* 히어로 섹션 (메인) */
+        #home {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            align-items: center;
+            position: relative;
+            /* 배경 이미지가 있다면 아래 주석을 해제하고 경로를 넣으세요 */
+            /* background-image: linear-gradient(rgba(62, 39, 35, 0.8), rgba(62, 39, 35, 0.8)), url('main-bg.jpg'); */
+            /* background-size: cover; */
+            /* background-position: center; */
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        #home p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--text-light);
+            color: var(--primary-color);
+            font-weight: 700;
+            border-radius: 5px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* 소개 섹션 */
+        #about {
+            background-color: var(--bg-light);
+        }
+
+        .about-content {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background-color: var(--accent-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* 서비스 섹션 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--text-light);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card h4 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* 포트폴리오 섹션 */
+        #portfolio {
+            background-color: var(--bg-light);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            height: 250px;
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-weight: 700;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            opacity: 0.8;
+        }
+
+        /* 문의 섹션 */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Nanum Gothic', sans-serif;
+        }
+
+        .contact-form button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        /* 애니메이션 클래스 (JS 연동) */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 초기 키프레임 애니메이션 */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 모바일 반응형 */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            #home h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                display: none; /* 모바일에서는 햄버거 메뉴로 대체하는 것이 좋으나 기본 숨김 처리 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 헤더 / 네비게이션 -->
+    <header>
+        <div class="logo">부자인테리어</div>
+        <nav>
+            <ul>
+                <li><a href="#home">홈</a></li>
+                <li><a href="#about">회사소개</a></li>
+                <li><a href="#services">서비스</a></li>
+                <li><a href="#portfolio">포트폴리오</a></li>
+                <li><a href="#contact">상담문의</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. 메인 히어로 구역 -->
+    <section id="home">
+        <h1>공간의 품격을 높이다</h1>
+        <p>대한민국 최대 인테리어 플랫폼 서비스, 부자인테리어.<br>고객님의 라이프스타일에 맞춘 프리미엄 공간을 제안합니다.</p>
+        <a href="#contact" class="btn">무료 견적 상담받기</a>
+    </section>
+
+    <!-- 2. 회사 소개 구역 -->
+    <section id="about">
+        <h2 class="section-title fade-in">회사소개</h2>
+        <p class="section-subtitle fade-in">왜 부자인테리어를 선택해야 할까요?</p>
+        <div class="about-content">
+            <div class="about-image fade-in">
+                [회사 이미지 또는 시공 대표 이미지 공간]
+            </div>
+            <div class="about-text fade-in">
+                <h3>믿을 수 있는 대한민국 No.1</h3>
+                <p>부자인테리어는 전국 최대 규모의 인테리어 시공 네트워크를 보유한 전문 기업입니다. 수년간 축적된 노하우와 투명한 견적 시스템을 바탕으로 고객님의 소중한 공간을 가장 아름답고 실용적으로 탈바꿈해 드립니다.</p>
+                <br>
+                <p>디자인부터 철거, 시공, 그리고 확실한 A/S까지. 짙은 우드톤의 중후함부터 모던한 화이트 인테리어까지 고객이 원하는 모든 스타일을 완벽하게 구현합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 서비스 구역 -->
+    <section id="services">
+        <h2 class="section-title fade-in">우리의 서비스</h2>
+        <p class="section-subtitle fade-in">전문적인 맞춤형 인테리어 솔루션</p>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <h4>주거 공간 인테리어</h4>
+                <p>아파트, 주택, 빌라 등 가족이 머무는 따뜻하고 안락한 주거 환경을 디자인합니다.</p>
+            </div>
+            <div class="service-card fade-in">
+                <h4>상업 공간 인테리어</h4>
+                <p>카페, 식당, 오피스 등 브랜드의 가치를 높이고 매출을 끌어올리는 감각적인 상업 공간을 연출합니다.</p>
+            </div>
+            <div class="service-card fade-in">
+                <h4>부분 리모델링</h4>
+                <p>주방, 욕실, 도배, 장판 등 필요한 부분만 합리적인 비용으로 빠르고 완벽하게 시공합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 포트폴리오 구역 -->
+    <section id="portfolio">
+        <h2 class="section-title fade-in">포트폴리오</h2>
+        <p class="section-subtitle fade-in">부자인테리어가 완성한 아름다운 공간들</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item fade-in">[시공 사례 이미지 1]</div>
+            <div class="portfolio-item fade-in">[시공 사례 이미지 2]</div>
+            <div class="portfolio-item fade-in">[시공 사례 이미지 3]</div>
+            <div class="portfolio-item fade-in">[시공 사례 이미지 4]</div>
+            <div class="portfolio-item fade-in">[시공 사례 이미지 5]</div>
+            <div class="portfolio-item fade-in">[시공 사례 이미지 6]</div>
+        </div>
+    </section>
+
+    <!-- 5. 문의 구역 -->
+    <section id="contact">
+        <h2 class="section-title fade-in">상담 문의</h2>
+        <p class="section-subtitle fade-in">지금 바로 당신만의 공간을 위한 맞춤 컨설팅을 시작하세요.</p>
+        <div class="contact-container fade-in">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('상담이 접수되었습니다. 곧 연락드리겠습니다.');">
+                <input type="text" placeholder="성함" required>
+                <input type="tel" placeholder="연락처" required>
+                <input type="text" placeholder="시공 희망 지역 (예: 서울시 강남구)">
+                <textarea rows="5" placeholder="문의하실 내용을 간략히 적어주세요. (예: 30평형 아파트 전체 리모델링)"></textarea>
+                <button type="submit">문의하기</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <h2>부자인테리어</h2>
+        <p>서울특별시 강남구 테헤란로 000, 부자빌딩 1층 | 대표번호: 1588-0000</p>
+        <p>&copy; 2026 Buja Interior. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript: 스크롤 애니메이션 효과 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer를 이용한 스크롤 등장 애니메이션
+            const faders = document.querySelectorAll('.fade-in');
+            
+            const appearOptions = {
+                threshold: 0.15, // 요소가 15% 보일 때 실행
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('appear');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+        });
+    </script>
+</body>
+</html>
